@@ -13,7 +13,7 @@ Owner: م. عبدالله العوضي, IT Manager at Cash Clinic Kuwait. Servic
   - hero: mono label `automation / lessons`, Cash Clinic badge, headline, owner card
   - `#lessons` — lesson cards 01–07, each with **الشرح** (guide) and **جرّب** (demo) buttons
   - `#tricks` — «حيل ٥ دقايق»: one card per quick trick (numbered 01…), **الشرح** + **جرّب** both point at the trick page (جرّب → `#make`)
-  - `#services` — 8 service cards + «كيف نشتغل» strip
+  - `#services` — 21 service cards + «كيف نشتغل» strip. 01–08 general systems; 09–13 link to the «for companies» guides; 14–21 come from delivered projects (mobile app on both stores, WhatsApp-order services site, consulting platform with paid booking and client portal — the only card that names a client, cashclinic.net — team dashboard, events and live sessions, digital products and lead quizzes, owner's Telegram bot, monthly support). Never name the academy client on the site.
   - `#build` — dark CTA «ما عندك وقت تبنيه؟ نسويلك اياه» → Instagram DMs
   - footer with badge and `@eng.abdullah.ai`
 - `demo/index.html` — interactive demos, one tab per lesson, hash routed (`#instagram #whatsapp #bookings #accounting #clinic #store`). Each demo is a simulation that logs to a `.log` box; no network calls.
