@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>خريطة موقع مشروعك — شنو لازم يسوي الموقع بروحه</title>
+<meta name="description" content="The website map: the six parts a business website needs so it works by itself — showcase, orders and bookings, payment, WhatsApp, dashboard and reviews — plus the morning page. Tick what you already have and get a ready message with what is missing. By Abdullah Alawadhi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10251B; --ink-2:#2E3F35; --mute:#5C6B62; --line:#DCD5C6;
+  --ground:#F6F1E7; --panel:#FFFFFF; --lime:#007A3D; --lime-ink:#005C2E; --lime-soft:#E3F2EA; --red:#CE1126;
+  --dark:#17382A; --dline:#2E5A44;
+  --sans:'Space Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --ar:'IBM Plex Sans Arabic','Space Grotesk',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px); scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}
+body{margin:0;background:var(--ground) radial-gradient(circle,rgba(220,213,198,.9) 1.1px,transparent 1.3px) 0 0/28px 28px;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55}
+html[dir=rtl] body{font-family:var(--ar)}
+a{color:var(--ink)} a:hover{color:var(--lime-ink)}
+:focus-visible{outline:3px solid var(--lime-ink);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;min-width:0;white-space:nowrap}
+.brand span{font-size:15px;color:var(--ink-2);font-weight:500}
+@media (max-width:520px){.brand span{display:none}}
+.lang{display:flex;flex:none;border:2px solid var(--ink);border-radius:999px;overflow:hidden;white-space:nowrap}
+.lang button{font:inherit;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 16px;cursor:pointer;min-height:44px}
+.lang button[aria-pressed=true]{background:var(--lime);color:#fff}
+.hero{padding:56px 0 28px}
+.hero .mono{font-family:var(--mono);letter-spacing:.08em;font-size:12px;color:var(--mute);text-transform:lowercase;display:block;margin-bottom:12px}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.02;letter-spacing:-0.03em;margin:0 0 18px;max-width:16ch}
+html[dir=rtl] .hero h1{letter-spacing:0;line-height:1.25}
+.hero h1 span{color:var(--lime)}
+.hero p{font-size:19px;color:var(--ink-2);max-width:58ch;margin:0 0 24px}
+.meta{display:flex;flex-wrap:wrap;gap:10px}
+.meta span{background:var(--lime-soft);color:var(--lime-ink);padding:6px 14px;border-radius:999px;font-weight:600;font-size:14px}
+/* the map */
+.dark{background:var(--ink) radial-gradient(circle,rgba(246,241,231,.08) 1.1px,transparent 1.3px) 0 0/28px 28px;color:#F6F1E7;border-radius:18px;padding:22px}
+.map{margin:8px 0 28px}
+.map h2,.morning h2{margin:0 0 4px;font-size:21px;color:#F6F1E7}
+.map p,.morning p{margin:0 0 16px;color:#CFE6D8;font-size:15.5px}
+.hubp{display:flex;justify-content:center;margin:0 0 14px}
+.hubp>span{display:inline-flex;align-items:center;gap:10px;background:var(--lime);color:#fff;border-radius:999px;padding:8px 20px;font-weight:700}
+.hubp bdi{font-family:var(--mono);font-size:13px;font-weight:600}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media (min-width:700px){.mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mt{display:flex;flex-direction:column;gap:2px;background:var(--dark);border:1px solid var(--dline);border-radius:14px;padding:12px 14px;color:#F6F1E7;text-decoration:none;min-width:0}
+.mt:hover{border-color:#F6F1E7;color:#F6F1E7}
+.mt .n{font-family:var(--mono);font-size:12px;color:#CFE6D8;letter-spacing:.08em}
+.mt b{font-size:17px}
+.mt small{font-size:13.5px;color:#CFE6D8;line-height:1.45}
+.mt.has{background:var(--lime);border-color:var(--lime)}
+.mt.has .n::after{content:" ✓"}
+.setup{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin:8px 0 28px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.setup h2{grid-column:1/-1;margin:0;font-size:18px}
+.setup p.hint{grid-column:1/-1;margin:-6px 0 0;color:var(--mute);font-size:15px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-weight:600;font-size:15px}
+.field input{font:inherit;width:100%;max-width:100%;min-width:0;padding:11px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;min-height:44px}
+.field input[dir=auto]{text-align:start}
+.field input:focus{border-color:var(--ink)}
+@media (max-width:600px){.setup{grid-template-columns:minmax(0,1fr)}}
+.progress{display:flex;align-items:center;gap:14px;margin:0 0 24px;color:var(--ink-2);font-size:15px;font-weight:600}
+.bar{flex:1;height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--lime);transition:width .3s}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:0;margin:0 0 14px;overflow:hidden}
+.step summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:18px 20px;min-height:64px}
+.step summary::-webkit-details-marker{display:none}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.step.done .num{background:var(--lime);color:#fff}
+.step h3{margin:0;font-size:19px;flex:1}
+.step h3 small{display:block;font-size:14.5px;font-weight:400;color:var(--mute)}
+.step .chev{flex:none;transition:transform .2s}
+.step[open] .chev{transform:rotate(180deg)}
+.body{padding:4px 20px 20px 76px;color:var(--ink-2)}
+html[dir=rtl] .body{padding:4px 76px 20px 20px}
+@media (max-width:600px){.body,html[dir=rtl] .body{padding:4px 20px 20px}}
+.body p{margin:0 0 12px}
+.body ul{margin:0 0 12px;padding-inline-start:20px}
+.body li{margin:6px 0}
+.body strong{color:var(--ink)}
+.tip{background:var(--lime-soft);color:var(--lime-ink);border-radius:12px;padding:12px 16px;margin:12px 0}
+.script{position:relative;background:var(--ground);border:1px solid var(--line);border-radius:12px;padding:52px 16px 14px;margin:12px 0;white-space:pre-wrap;color:var(--ink);font-size:16px}
+.script[dir=rtl]{font-family:var(--ar)}
+.copy{position:absolute;top:8px;inset-inline-end:8px;font:inherit;font-size:13px;font-weight:700;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);padding:6px 12px;cursor:pointer;min-height:36px}
+.copy:hover{background:var(--lime);color:#fff;border-color:var(--lime)}
+.try{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid var(--lime);background:var(--lime);color:#fff;font-weight:700;text-decoration:none;font-size:15px}
+.try:hover{background:var(--lime-ink);border-color:var(--lime-ink);color:#fff}
+.check{display:flex;align-items:center;gap:12px;margin-top:14px;font-weight:600;color:var(--ink);cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--lime-ink)}
+.morning{margin:28px 0}
+.morning ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.morning li{background:var(--dark);border:1px solid var(--dline);border-radius:12px;padding:10px 14px}
+.result{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin:0 0 8px}
+.result h2{margin:0 0 6px;font-size:20px}
+.result p{margin:0;color:var(--mute);font-size:15px}
+.result .missing{color:var(--ink);font-weight:600;margin-top:10px}
+.finish{margin:28px 0 64px;padding:28px;border-radius:18px;background:var(--lime);color:#fff}
+.finish h2{margin:0 0 10px;font-size:26px}
+.finish p{margin:0 0 18px;color:#D6EBDF}
+.finish a.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#fff;color:var(--lime);font-weight:700;text-decoration:none}
+.finish a.more{display:inline-block;margin-inline-start:16px;color:#fff;font-weight:600}
+footer{padding:0 0 48px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#007A3D"/><path d="M20 20l14 12-14 12" stroke="#F6F1E7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M34 46h12" stroke="#F6F1E7" stroke-width="6" stroke-linecap="round"/></svg>
+      @eng.abdullah.ai <span data-i="by" data-en="by Abdullah Alawadhi">بقلم عبدالله العوضي</span>
+    </a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="btn-ar" aria-pressed="true">عربي</button>
+      <button type="button" id="btn-en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="mono"><bdi dir="ltr">website / map</bdi></span>
+    <h1 data-i="h1" data-en="Your business website should &lt;span&gt;work in your place.&lt;/span&gt;">موقع مشروعك لازم <span>يشتغل بدالك.</span></h1>
+    <p data-i="lead" data-en="This is its map on one page: six parts, each one working by itself, and a morning page that sums it all up. Tick what you already have, and what is missing comes out in a ready message.">هذي خريطته بصفحة وحدة: ست أجزاء، كل جزء يشتغل بروحه، وصفحة الصبح تجمع لك كل شي. علّم على اللي عندك الحين… والناقص يطلع لك برسالة جاهزة.</p>
+    <div class="meta"><span data-i="m1" data-en="6 parts">٦ أجزاء</span><span data-i="m2" data-en="Works 24 hours">يشتغل ٢٤ ساعة</span><span data-i="m3" data-en="Built to fit your business">على مقاس شغلك</span></div>
+  </section>
+
+  <section class="map dark" aria-labelledby="map-h">
+    <h2 id="map-h" data-i="mapH" data-en="The website map">خريطة الموقع</h2>
+    <p data-i="mapP" data-en="Tap any part to see what it does and what you prepare for it.">اضغط أي جزء وتشوف شنو يسوي، وشنو تجهّز له.</p>
+    <div class="hubp"><span><span data-i="hub" data-en="Your website">موقعك</span><bdi dir="ltr">24/7</bdi></span></div>
+    <div class="mgrid">
+      <a class="mt" href="#p-a" data-p="a"><span class="n">01</span><b data-i="t1" data-en="Showcase">العرض</b><small data-i="t1s" data-en="Shows your work and answers before they ask">يبيّن شغلك ويجاوب قبل لا يسألون</small></a>
+      <a class="mt" href="#p-b" data-p="b"><span class="n">02</span><b data-i="t2" data-en="Orders and bookings">الطلب والحجز</b><small data-i="t2s" data-en="Takes the order, even at 2 a.m.">ياخذ الطلب حتى الساعة ثنتين الفجر</small></a>
+      <a class="mt" href="#p-c" data-p="c"><span class="n">03</span><b data-i="t3" data-en="Payment">الدفع</b><small data-i="t3s" data-en="K-Net and Visa, invoice sent by itself">كي نت وفيزا، والفاتورة تطلع بروحها</small></a>
+      <a class="mt" href="#p-d" data-p="d"><span class="n">04</span><b data-i="t4" data-en="WhatsApp">واتساب</b><small data-i="t4s" data-en="Confirms the order and reminds the customer">يأكّد للزبون ويذكّره بموعده</small></a>
+      <a class="mt" href="#p-e" data-p="e"><span class="n">05</span><b data-i="t5" data-en="Dashboard">لوحة التحكم</b><small data-i="t5s" data-en="All your orders and stock on one screen">كل طلباتك ومخزونك بشاشة وحدة</small></a>
+      <a class="mt" href="#p-f" data-p="f"><span class="n">06</span><b data-i="t6" data-en="Reviews">التقييم</b><small data-i="t6s" data-en="Asks every customer for their opinion">يطلب راي الزبون بروحه</small></a>
+    </div>
+  </section>
+
+  <section class="setup" id="make" aria-labelledby="setup-h">
+    <h2 id="setup-h" data-i="setupH" data-en="About your business">عن مشروعك</h2>
+    <p class="hint" data-i="setupHint" data-en="Type your business name and what you sell, then tick the parts you already have. The message at the bottom writes itself.">اكتب اسم مشروعك وشنو تبيع، وعلّم على الأجزاء اللي عندك. والرسالة تحت تنكتب بروحها.</p>
+    <div class="field"><label for="f-biz" data-i="fBiz" data-en="Business name">اسم المشروع</label><input id="f-biz" dir="auto" value="[اسم المشروع]"></div>
+    <div class="field"><label for="f-what" data-i="fWhat" data-en="What you sell or offer">شنو تبيع أو تقدّم؟</label><input id="f-what" dir="auto" value="[شنو تبيع أو تقدّم]"></div>
+  </section>
+
+  <div class="progress"><span id="prog-label">0 / 6</span><div class="bar"><i id="prog-bar"></i></div></div>
+
+  <section id="route-l1">
+    <details class="step" data-step="a" id="p-a" open>
+      <summary><span class="num">1</span><h3><span data-i="ah" data-en="Showcase">العرض</span><small data-i="ahs" data-en="Shows your work and answers before they ask">يبيّن شغلك ويجاوب قبل لا يسألون</small></h3><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="body">
+        <p data-i="does" data-en="&lt;strong&gt;What it does by itself:&lt;/strong&gt;"><strong>شنو يسوي بروحه:</strong></p>
+        <ul>
+          <li data-i="a1" data-en="Shows your products or services with photos and details.">يعرض منتجاتك أو خدماتك بالصور والتفاصيل.</li>
+          <li data-i="a2" data-en="Answers the questions you get every day: delivery, prices, opening hours, location.">يجاوب الأسئلة اللي توصلك كل يوم: التوصيل، الأسعار، الدوام، والموقع.</li>
+          <li data-i="a3" data-en="Open 24 hours, even when the shop is closed.">مفتوح ٢٤ ساعة، حتى والمحل مسكّر.</li>
+        </ul>
+        <div class="tip" data-i="at" data-en="&lt;strong&gt;What you prepare:&lt;/strong&gt; clear photos, and a list of the questions customers repeat."><strong>شنو تجهّز له:</strong> صور واضحة، وقائمة بالأسئلة اللي الزباين يكررونها.</div>
+        <label class="check"><input type="checkbox"> <span data-i="have" data-en="My website has this">عندي هذا بموقعي</span></label>
+      </div>
+    </details>
+
+    <details class="step" data-step="b" id="p-b">
+      <summary><span class="num">2</span><h3><span data-i="bh" data-en="Orders and bookings">الطلب والحجز</span><small data-i="bhs" data-en="Takes the order, even at 2 a.m.">ياخذ الطلب حتى الساعة ثنتين الفجر</small></h3><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="body">
+        <p data-i="does" data-en="&lt;strong&gt;What it does by itself:&lt;/strong&gt;"><strong>شنو يسوي بروحه:</strong></p>
+        <ul>
+          <li data-i="b1" data-en="The customer chooses and orders, or books an appointment, without waiting for your reply in the DMs.">الزبون يختار ويطلب، أو يحجز موعده، بدون ما ينطر ردك بالخاص.</li>
+          <li data-i="b2" data-en="Every order reaches you tidy: name, number, address and what they want.">كل طلب يوصلك مرتب: الاسم، الرقم، العنوان، وشنو يبي.</li>
+          <li data-i="b3" data-en="A booked time closes by itself, so two people never get the same slot.">الوقت المحجوز يتسكّر بروحه، وما يصير حجزين بنفس الوقت.</li>
+        </ul>
+        <div class="tip" data-i="bt" data-en="&lt;strong&gt;What you prepare:&lt;/strong&gt; your list of products or services, and your working hours."><strong>شنو تجهّز له:</strong> قائمة منتجاتك أو خدماتك، وأوقات دوامك.</div>
+        <label class="check"><input type="checkbox"> <span data-i="have" data-en="My website has this">عندي هذا بموقعي</span></label>
+      </div>
+    </details>
+
+    <details class="step" data-step="c" id="p-c">
+      <summary><span class="num">3</span><h3><span data-i="ch" data-en="Payment">الدفع</span><small data-i="chs" data-en="K-Net and Visa, invoice sent by itself">كي نت وفيزا، والفاتورة تطلع بروحها</small></h3><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="body">
+        <p data-i="does" data-en="&lt;strong&gt;What it does by itself:&lt;/strong&gt;"><strong>شنو يسوي بروحه:</strong></p>
+        <ul>
+          <li data-i="c1" data-en="Online payment: K-Net, Visa and Apple Pay.">دفع أونلاين: كي نت، فيزا، و Apple Pay.</li>
+          <li data-i="c2" data-en="The invoice is made and sent to the customer by itself.">الفاتورة تطلع وتنرسل للزبون بروحها.</li>
+          <li data-i="c3" data-en="Every payment is recorded, so you know who paid and who did not.">كل دفعة تتسجل، وتعرف منو دفع ومنو لا.</li>
+        </ul>
+        <div class="tip" data-i="ct" data-en="&lt;strong&gt;What you prepare:&lt;/strong&gt; an account with a payment gateway such as Tap or MyFatoorah. Don’t have one? We set it up together."><strong>شنو تجهّز له:</strong> حساب عند بوابة دفع مثل تاب أو ماي فاتورة. ما عندك؟ نرتبه ويا بعض.</div>
+        <label class="check"><input type="checkbox"> <span data-i="have" data-en="My website has this">عندي هذا بموقعي</span></label>
+      </div>
+    </details>
+
+    <details class="step" data-step="d" id="p-d">
+      <summary><span class="num">4</span><h3><span data-i="dh" data-en="WhatsApp">واتساب</span><small data-i="dhs" data-en="Confirms the order and reminds the customer">يأكّد للزبون ويذكّره بموعده</small></h3><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="body">
+        <p data-i="does" data-en="&lt;strong&gt;What it does by itself:&lt;/strong&gt;"><strong>شنو يسوي بروحه:</strong></p>
+        <ul>
+          <li data-i="d1" data-en="A confirmation message to the customer as soon as they order or book.">رسالة تأكيد للزبون أول ما يطلب أو يحجز.</li>
+          <li data-i="d2" data-en="A reminder before the appointment, so nobody forgets.">تذكير قبل الموعد، عشان محد ينسى.</li>
+          <li data-i="d3" data-en="An alert to you with every new order.">تنبيه لك إنت مع كل طلب جديد.</li>
+        </ul>
+        <div class="tip" data-i="dt" data-en="&lt;strong&gt;What you prepare:&lt;/strong&gt; a WhatsApp Business number for the business."><strong>شنو تجهّز له:</strong> رقم WhatsApp Business حق الشغل.</div>
+        <label class="check"><input type="checkbox"> <span data-i="have" data-en="My website has this">عندي هذا بموقعي</span></label>
+      </div>
+    </details>
+
+    <details class="step" data-step="e" id="p-e">
+      <summary><span class="num">5</span><h3><span data-i="eh" data-en="Dashboard">لوحة التحكم</span><small data-i="ehs" data-en="All your orders and stock on one screen">كل طلباتك ومخزونك بشاشة وحدة</small></h3><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="body">
+        <p data-i="does" data-en="&lt;strong&gt;What it does by itself:&lt;/strong&gt;"><strong>شنو يسوي بروحه:</strong></p>
+        <ul>
+          <li data-i="e1" data-en="Orders and bookings in one place: new, being prepared, and delivered.">الطلبات والحجوزات بمكان واحد: الجديد، اللي قاعد يتجهز، واللي وصل.</li>
+          <li data-i="e2" data-en="Stock, with an alert when a product is about to run out.">المخزون، وتنبيه لما منتج يقرب يخلص.</li>
+          <li data-i="e3" data-en="You change products and prices yourself, with no programmer.">تعدّل المنتجات والأسعار بروحك، بدون مبرمج.</li>
+        </ul>
+        <div class="tip" data-i="et" data-en="&lt;strong&gt;What you prepare:&lt;/strong&gt; who on the team gets in, and what each one sees."><strong>شنو تجهّز له:</strong> منو من الفريق يدخل، وكل واحد شنو يشوف.</div>
+        <label class="check"><input type="checkbox"> <span data-i="have" data-en="My website has this">عندي هذا بموقعي</span></label>
+      </div>
+    </details>
+
+    <details class="step" data-step="f" id="p-f">
+      <summary><span class="num">6</span><h3><span data-i="fh" data-en="Reviews">التقييم</span><small data-i="fhs" data-en="Asks every customer for their opinion">يطلب راي الزبون بروحه</small></h3><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="body">
+        <p data-i="does" data-en="&lt;strong&gt;What it does by itself:&lt;/strong&gt;"><strong>شنو يسوي بروحه:</strong></p>
+        <ul>
+          <li data-i="f1" data-en="After every order, a message asks the customer how it went.">عقب كل طلب، رسالة تسأل الزبون شلون كانت تجربته.</li>
+          <li data-i="f2" data-en="The good reviews show on your website.">التقييمات الحلوة تطلع بموقعك.</li>
+          <li data-i="f3" data-en="An unhappy customer’s note reaches you first, so you can fix it.">والزبون اللي مو راضي توصلك ملاحظته أول، عشان تصلّحها.</li>
+        </ul>
+        <div class="tip" data-i="ft" data-en="&lt;strong&gt;What you prepare:&lt;/strong&gt; your Google reviews link, if you have one."><strong>شنو تجهّز له:</strong> رابط تقييمات قوقل حق محلك، إذا عندك.</div>
+        <label class="check"><input type="checkbox"> <span data-i="have" data-en="My website has this">عندي هذا بموقعي</span></label>
+      </div>
+    </details>
+  </section>
+
+  <section class="morning dark" aria-labelledby="mor-h">
+    <h2 id="mor-h" data-i="morH" data-en="And every morning… one page">وكل صبح… صفحة وحدة</h2>
+    <p data-i="morP" data-en="It tells you what happened while you were asleep, on WhatsApp or Telegram:">تقول لك شنو صار وإنت نايم، على واتساب أو تيليجرام:</p>
+    <ul>
+      <li data-i="mo1" data-en="🛒 How many new orders and bookings">🛒 كم طلب وحجز جديد</li>
+      <li data-i="mo2" data-en="💳 Who paid and who is still pending">💳 منو دفع ومنو باقي</li>
+      <li data-i="mo3" data-en="🚚 What is waiting for delivery">🚚 شنو ينتظر توصيل</li>
+      <li data-i="mo4" data-en="📦 What is about to run out">📦 شنو قرب يخلص من المخزون</li>
+      <li data-i="mo5" data-en="⭐ The new reviews">⭐ التقييمات الجديدة</li>
+    </ul>
+  </section>
+
+  <section class="result" id="result" aria-labelledby="res-h">
+    <h2 id="res-h" data-i="resH" data-en="Your message is ready">رسالتك جاهزة</h2>
+    <p data-i="resP" data-en="It is written from your ticks above. Copy it and send it to me on Instagram.">انكتبت من اللي علّمت عليه فوق. انسخها ودزها لي على انستغرام.</p>
+    <p class="missing" id="missing"></p>
+    <div class="script" data-script="msg"></div>
+    <p style="margin-top:14px"><a class="try" id="go" href="https://ig.me/m/eng.abdullah.ai" target="_blank" rel="noopener" data-i="goBtn" data-en="Copy and open Instagram DM">انسخها وافتح الدايركت</a></p>
+  </section>
+
+  <section class="finish">
+    <h2 data-i="finH" data-en="This is the website I build for you… to fit your business.">هذا الموقع اللي أبنيه لك… على مقاس شغلك.</h2>
+    <p data-i="finP" data-en="Not a ready-made template. We sit for one session to understand your business, I build only the parts you need, and you see it step by step. The code and the data are in your name, with training and handover.">مو قالب جاهز. نقعد جلسة نفهم فيها شغلك، وأبني لك الأجزاء اللي تحتاجها بس، وتشوفه أول بأول. الكود والبيانات باسمك، ومعاه تدريب وتسليم.</p>
+    <a class="btn" href="https://ig.me/m/eng.abdullah.ai" target="_blank" rel="noopener" data-i="finBtn" data-en="Message me on Instagram">كلمني على انستغرام</a>
+    <a class="more" href="../#services" data-i="finMore" data-en="See all services">شوف كل الخدمات</a>
+  </section>
+
+  <footer>
+    <span data-i="foot" data-en="Abdullah Alawadhi · IT Manager · AI, software &amp; automation · Kuwait">عبدالله العوضي · مدير تقنية المعلومات · ذكاء اصطناعي، برمجة وأتمتة · الكويت</span>
+  </footer>
+</main>
+<script>
+(function(){
+  "use strict";
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var AR = {}, ENm = {};
+  $$("[data-i]").forEach(function(el){ var k=el.getAttribute("data-i"); AR[k]=el.innerHTML; if(el.hasAttribute("data-en")) ENm[k]=el.getAttribute("data-en"); });
+  var lang = "ar";
+  try { lang = localStorage.getItem("wm-guide-lang") || "ar"; } catch(e){}
+  function setLang(l){
+    lang = l;
+    $$("[data-i]").forEach(function(el){ var k=el.getAttribute("data-i"); el.innerHTML = l==="ar" ? AR[k] : (ENm[k]!==undefined ? ENm[k] : AR[k]); });
+    document.documentElement.lang = l; document.documentElement.dir = l==="ar" ? "rtl" : "ltr";
+    $("#btn-en").setAttribute("aria-pressed", l==="en"); $("#btn-ar").setAttribute("aria-pressed", l==="ar");
+    try { localStorage.setItem("wm-guide-lang", l); } catch(e){}
+    renderAll();
+  }
+  $("#btn-en").addEventListener("click", function(){ setLang("en"); });
+  $("#btn-ar").addEventListener("click", function(){ setLang("ar"); });
+
+  var F = { biz:$("#f-biz"), what:$("#f-what") };
+  var PARTS = ["a","b","c","d","e","f"];
+  var NAME = {
+    ar: { a:"العرض", b:"الطلب والحجز", c:"الدفع", d:"واتساب", e:"لوحة التحكم", f:"التقييم" },
+    en: { a:"showcase", b:"orders and bookings", c:"payment", d:"WhatsApp", e:"dashboard", f:"reviews" }
+  };
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem("wm-guide-done")||"{}"); } catch(e){}
+  function arDigits(n){ return String(n).replace(/\d/g, function(d){ return String.fromCharCode(0x660 + (+d)); }); }
+  function list(keys){ var sep = lang==="ar" ? "، " : ", "; return keys.map(function(k){ return NAME[lang][k]; }).join(sep); }
+  function v(){ return { biz:F.biz.value.trim()||"[اسم المشروع]", what:F.what.value.trim()||"[شنو تبيع أو تقدّم]" }; }
+  function message(){
+    var x = v(), have = PARTS.filter(function(k){ return done[k]; }), miss = PARTS.filter(function(k){ return !done[k]; });
+    if (lang==="ar") {
+      var s = "هلا عبدالله 👋\nأبي موقع لمشروعي «" + x.biz + "».\nشغلي: " + x.what + ".\n";
+      if (!have.length) s += "ما عندي موقع للحين، وأبيه كامل: " + list(miss) + ".\n";
+      else if (!miss.length) s += "عندي الأجزاء الستة، وأبي أراجعه وياك وأشوف شنو يتطور فيه.\n";
+      else s += "عندي: " + list(have) + ".\nوالناقص: " + list(miss) + ".\n";
+      return s + "متى نقدر نتكلم؟";
+    }
+    var e = "Hi Abdullah 👋\nI want a website for my business “" + x.biz + "”.\nWhat I do: " + x.what + ".\n";
+    if (!have.length) e += "I have no website yet and I want all of it: " + list(miss) + ".\n";
+    else if (!miss.length) e += "I have all six parts and I want to review it with you and see what can improve.\n";
+    else e += "I have: " + list(have) + ".\nMissing: " + list(miss) + ".\n";
+    return e + "When can we talk?";
+  }
+  function copyText(txt, after){
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(after, after); else after();
+  }
+  function renderAll(){
+    var n = PARTS.filter(function(k){ return done[k]; }).length, miss = PARTS.filter(function(k){ return !done[k]; });
+    $("#prog-label").textContent = lang==="ar" ? ("عندك " + arDigits(n) + " من " + arDigits(PARTS.length)) : ("You have " + n + " of " + PARTS.length);
+    $("#prog-bar").style.width = Math.round(100*n/PARTS.length) + "%";
+    $$(".mt").forEach(function(t){ t.classList.toggle("has", !!done[t.getAttribute("data-p")]); });
+    $("#missing").textContent = miss.length
+      ? (lang==="ar" ? "الناقص بموقعك: " + list(miss) : "Missing from your website: " + list(miss))
+      : (lang==="ar" ? "عندك الأجزاء الستة كلها 👏" : "You have all six parts 👏");
+    var box = $(".script[data-script=msg]");
+    box.textContent = message(); box.setAttribute("dir", lang==="ar"?"rtl":"ltr");
+    var b = document.createElement("button"); b.type="button"; b.className="copy"; b.textContent = lang==="ar"?"نسخ":"Copy";
+    b.setAttribute("aria-label", lang==="ar"?"نسخ":"Copy");
+    b.addEventListener("click", function(){
+      copyText(message(), function(){ b.textContent = lang==="ar"?"تم النسخ":"Copied"; setTimeout(function(){ b.textContent = lang==="ar"?"نسخ":"Copy"; },1500); });
+    });
+    box.appendChild(b);
+    try { localStorage.setItem("wm-guide-form", JSON.stringify({ biz:F.biz.value, what:F.what.value })); } catch(e){}
+  }
+  // the button copies the message first, then the link opens the DM
+  $("#go").addEventListener("click", function(){ copyText(message(), function(){}); });
+  try { var saved = JSON.parse(localStorage.getItem("wm-guide-form")||"null"); if(saved){ F.biz.value=saved.biz; F.what.value=saved.what; } } catch(e){}
+  Object.keys(F).forEach(function(k){ F[k].addEventListener("input", renderAll); });
+
+  $$(".step").forEach(function(step){
+    var id = step.getAttribute("data-step"), cb = $("input[type=checkbox]", step);
+    cb.checked = !!done[id]; step.classList.toggle("done", cb.checked);
+    cb.addEventListener("change", function(){
+      done[id] = cb.checked; step.classList.toggle("done", cb.checked);
+      try { localStorage.setItem("wm-guide-done", JSON.stringify(done)); } catch(e){}
+      renderAll();
+    });
+  });
+  // a map tile opens its part
+  $$(".mt").forEach(function(t){ t.addEventListener("click", function(){ var d = $("#p-" + t.getAttribute("data-p")); if (d) d.setAttribute("open",""); }); });
+  setLang(lang);
+})();
+</script>
+</body>
+</html>
